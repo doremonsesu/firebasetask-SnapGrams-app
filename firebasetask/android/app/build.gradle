@@ -1,0 +1,47 @@
+plugins {
+    id "com.android.application"
+    // START: FlutterFire Configuration
+    id 'com.google.gms.google-services' // Đây là plugin cho Firebase
+    // END: FlutterFire Configuration
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.firebasetask"  // Thay đổi theo tên gói ứng dụng của bạn
+    compileSdk = flutter.compileSdkVersion  // Lấy thông tin từ Flutter
+    ndkVersion = flutter.ndkVersion  // Nếu bạn sử dụng NDK, có thể bỏ qua nếu không cần
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8  // Đảm bảo sử dụng JVM target là 1.8
+    }
+
+    defaultConfig {
+        applicationId = "com.example.firebasetask"  // Thay đổi ID ứng dụng của bạn nếu cần
+        minSdkVersion = 23  // Cập nhật thành 23 hoặc cao hơn nếu thư viện yêu cầu
+        targetSdk = 33  // Cập nhật thành phiên bản SDK mà bạn muốn nhắm đến
+        versionCode = 1  // Tăng giá trị này mỗi khi bạn phát hành một phiên bản mới
+        versionName = "1.0"  // Cập nhật phiên bản người dùng
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.debug  // Cấu hình ký phát hành, thay đổi khi cần thiết
+        }
+    }
+}
+
+flutter {
+    source = "../.."  // Đảm bảo đường dẫn này đúng với cấu trúc dự án của bạn
+}
+
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services' // Đảm bảo rằng dòng này có mặt ở cuối file
